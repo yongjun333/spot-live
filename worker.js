@@ -14,7 +14,7 @@ const cleanNick = (s) =>
 const fresh = () => ({
   phase: 'lobby', // lobby | playing | done
   players: [null, null], // {dev, nick, online}
-  cfg: { n: 7, theme: -1 },
+  cfg: { n: 10, theme: -1 },
   seed: 0, startAt: 0, endAt: 0,
   claimed: [], score: [0, 0], miss: [0, 0], rematch: [false, false],
   forfeit: null, winner: -2, reason: '', lastActive: Date.now(),
@@ -130,7 +130,7 @@ export class Room extends DurableObject {
       case 'cfg': {
         if (s.phase !== 'lobby' || slot !== s.players.findIndex(Boolean)) return;
         const n = Number(m.n), th = Number(m.theme);
-        if ([3, 5, 7, 9, 11].includes(n)) s.cfg.n = n;
+        if ([3, 5, 7, 9, 10, 11].includes(n)) s.cfg.n = n;
         if (Number.isInteger(th) && th >= -1 && th < 5) s.cfg.theme = th;
         break;
       }
